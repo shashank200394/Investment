@@ -1,0 +1,486 @@
+{
+  "startups": {
+    "agent_id": "startups",
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "field": "Gig-Economy Powered AI & Robotics Training",
+          "why_now": "Startups like Human Archive are beginning to pay Indian gig workers to collect physical and spatial data to train global robotics and AI models. This utilizes a massive, under-tapped workforce to feed the growing demand for physical-world AI training.",
+          "analog": "The early data-labeling and crowdsourced micro-tasking boom",
+          "india_angle": "Utilizes India's vast, highly active, and mobile-connected gig worker ecosystem to scale physical and spatial data collection at a fraction of global costs.",
+          "maturity": "seed",
+          "sources": [
+            {
+              "title": "This startup is betting India\u2019s gig economy can train the world\u2019s robots",
+              "url": "https://tech.yahoo.com/ai/deals/articles/startup-betting-india-gig-economy-160000444.html"
+            }
+          ]
+        },
+        {
+          "field": "Space Technology and Infrastructure",
+          "why_now": "India's space regulator (IN-SPACe) has launched a dedicated $58 million fund to boost space startups and reduce operational costs. This structured regulatory capital signals an upcoming commercialization wave.",
+          "analog": "The early domestic drone and localized defense-tech boom before deregulation",
+          "india_angle": "Startups can leverage local aerospace engineering talent and existing ISRO infrastructure to develop low-cost launch and satellite technologies.",
+          "maturity": "emerging",
+          "sources": [
+            {
+              "title": "India's space regulator launches $58 million fund to boost startups, cut...",
+              "url": "https://finance.yahoo.com/news/indias-space-regulator-launches-58-122929260.html"
+            }
+          ]
+        },
+        {
+          "field": "Semiconductor Design and Clean Energy",
+          "why_now": "Venture networks like the JIIF are actively positioning semiconductors and clean energy as the core sectors that will drive future startup funding waves. This marks a capital pivot from purely software-based SaaS to deep-tech hardware.",
+          "analog": "The initial hardware-enabled IoT and domestic electronics manufacturing wave",
+          "india_angle": "Combines India's highly concentrated chip design talent with emerging localized supply chains to build resilient domestic hardware platforms.",
+          "maturity": "emerging",
+          "sources": [
+            {
+              "title": "Exclusive: AI, semiconductors, clean energy, healthcare to drive startup funding, says JIIF chairman",
+              "url": "https://www.msn.com/en-in/money/general/exclusive-ai-semiconductors-clean-energy-healthcare-to-drive-startup-funding-says-jiif-chairman/ar-AA27WE7n?ocid=BingNewsVerp"
+            }
+          ]
+        }
+      ]
+    },
+    "error": null,
+    "ran_at": "2026-07-20T04:52:49.075992Z"
+  },
+  "fx": {
+    "agent_id": "fx",
+    "ok": true,
+    "data": {
+      "current_level": "Not explicitly stated in provided sources (as of July 13, 2026)",
+      "view": "rangebound",
+      "range_low": 0,
+      "range_high": 0,
+      "confidence": "low",
+      "probability_note": "Modestly tilted toward a rangebound view with a slight appreciation bias (~55%) due to massive $7B FII inflows and lower crude prices post US-Iran truce.",
+      "drivers": [
+        {
+          "driver": "US-Iran truce triggers sharp decline in crude oil prices, easing India's import bill pressures.",
+          "direction": "INR-positive",
+          "source_title": "Nifty 50 surges 4.5% in 4 sessions as crude oil prices tumble after US-Iran truce: Can the benchmark hit 25,000 in June?",
+          "source_url": "https://www.msn.com/en-in/money/markets/nifty-50-surges-45-in-4-sessions-as-crude-oil-prices-tumble-after-us-iran-truce-can-the-benchmark-hit-25000-in-june/ar-AA25WOwc?ocid=BingNewsVerp"
+        },
+        {
+          "driver": "Strong foreign institutional investor (FII) inflows of $7 billion following targeted government and RBI supportive measures.",
+          "direction": "INR-positive",
+          "source_title": "India Attracts $7 Billion In Foreign Investor Inflows After Government and RBI Measures to Support Rupee: SBI Research",
+          "source_url": "https://swarajyamag.com/economy/india-attracts-7-billion-in-foreign-investor-inflows-after-government-and-rbi-measures-to-support-rupee-sbi-research"
+        },
+        {
+          "driver": "Aggressive RBI policy measures to attract foreign capital and support the rupee, despite keeping the repo rate unchanged at 5.25%.",
+          "direction": "INR-positive",
+          "source_title": "Bond yields slip after RBI's FII push: Why India's bond markets could be the biggest winner of this policy?",
+          "source_url": "https://www.livemint.com/market/bonds/bond-yields-slip-after-rbis-fii-push-why-indias-bond-markets-could-be-the-biggest-winner-of-this-policy-11780643503233.html"
+        },
+        {
+          "driver": "A cautious outlook from the RBI keeps domestic equity markets on edge, potentially capping strong rupee gains.",
+          "direction": "INR-negative",
+          "source_title": "Sensex, Nifty drop as RBI's cautious outlook overrides FII sops",
+          "source_url": "https://www.msn.com/en-in/money/top-stocks/sensex-nifty-drop-as-rbi-s-cautious-outlook-overrides-fii-sops/ar-AA24UEU0?ocid=BingNewsVerp"
+        }
+      ],
+      "caveat": "Three-day FX predictions are highly speculative as short-term currency movements behave as near-random walks dominated by noise and unpredictable order flows."
+    },
+    "error": null,
+    "ran_at": "2026-07-20T04:52:46.603228Z"
+  },
+  "policy": {
+    "agent_id": "policy",
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "policy": "RBI Expansion of Portfolio Investment Scheme Limits",
+          "region": "India",
+          "direction": "tailwind",
+          "affected": [
+            "NRI and OCI investors",
+            "Persons Resident Outside India",
+            "Indian stock market intermediaries"
+          ],
+          "detail": "The RBI has doubled investment limits under the Portfolio Investment Scheme and expanded direct equity access to all Persons Resident Outside India. This regulatory easing is expected to boost foreign capital inflows, acting as a direct tailwind for the Indian equity asset class.",
+          "sources": [
+            {
+              "title": "RBI widens direct equity access for overseas investors, doubles investment limits under PIS",
+              "url": "https://economictimes.indiatimes.com/wealth/invest/rbi-widens-direct-equity-access-for-overseas-investors-doubles-investment-limits-under-pis/articleshow/131534233.cms"
+            },
+            {
+              "title": "Increase in limits for NRI and OCI investors to invest in stock market without SEBI registration, RBI guv",
+              "url": "https://www.msn.com/en-in/news/other/increase-in-limits-for-nri-and-oci-investors-to-invest-in-stock-market-without-sebi-registration-rbi-guv/ar-AA24TqPz?ocid=BingNewsVerp"
+            }
+          ]
+        },
+        {
+          "policy": "India-UK Trade Pact Implementation",
+          "region": "Global",
+          "direction": "tailwind",
+          "affected": [
+            "Exporters and importers in India and Britain",
+            "Bilateral services sectors",
+            "Bharat Tex"
+          ],
+          "detail": "The bilateral trade agreement between India and the UK has taken effect, cutting tariffs on thousands of goods and boosting services trade. This policy execution provides a strong fundamental tailwind for the equities of export-oriented companies in both countries.",
+          "sources": [
+            {
+              "title": "India-UK trade pact takes effect, cutting tariffs and boosting services trade",
+              "url": "https://www.reuters.com/world/uk/india-uk-trade-pact-takes-effect-promising-tariff-cuts-services-boost-2026-07-15/"
+            },
+            {
+              "title": "India-UK Trade Pact Opens New Chapter in Bilateral Trade",
+              "url": "https://finance.yahoo.com/economy/policy/articles/india-uk-trade-pact-opens-184642660.html"
+            }
+          ]
+        },
+        {
+          "policy": "US Supreme Court Striking Down of Tariffs",
+          "region": "Global",
+          "direction": "tailwind",
+          "affected": [
+            "US importers",
+            "Global manufacturing exporters",
+            "US consumers"
+          ],
+          "detail": "The US Supreme Court ruled that major tariffs implemented by the Trump administration were illegal, paving the way for lower prices on various goods. This decision provided an immediate boost to major global equity indexes as investors reacted positively to the easing of trade barriers.",
+          "sources": [
+            {
+              "title": "What the Supreme Court's decision to strike down Trump's tariffs means for markets",
+              "url": "https://www.businessinsider.com/stock-market-today-tariffs-supreme-court-scotus-ruling-sp500-dow-2026-2"
+            },
+            {
+              "title": "The Supreme Court killed Trump's biggest tariffs. Here's what got cheaper\u2014and what didn't",
+              "url": "https://www.msn.com/en-us/money/markets/the-supreme-court-killed-trump-s-biggest-tariffs-here-s-what-got-cheaper-and-what-didn-t/ar-AA28ev2O?ocid=BingNewsVerp"
+            }
+          ]
+        }
+      ]
+    },
+    "error": null,
+    "ran_at": "2026-07-20T04:52:47.172267Z"
+  },
+  "sectors": {
+    "agent_id": "sectors",
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "sector": "Energy",
+          "event": "Donald Trump temporarily waived US sanctions on Russian oil, prompting Vladimir Putin\u2019s shadow tanker fleet to race towards India.",
+          "impact": "positive",
+          "thesis": "The import of cheaper, discounted Russian crude reduces India's overall oil import bill and eases current account deficit pressures. This macroeconomic benefit strengthens the Indian rupee and improves profit margins for domestic oil refining and marketing companies.",
+          "affected_segments": [
+            "Oil Refining",
+            "Petrochemicals"
+          ],
+          "sources": [
+            {
+              "title": "Putin\u2019s shadow fleet races to India after Trump lifts oil sanctions",
+              "url": "https://www.yahoo.com/news/articles/putin-shadow-fleet-races-india-194531008.html"
+            }
+          ]
+        },
+        {
+          "sector": "Defence",
+          "event": "India secured a major defence breakthrough by signing an agreement to sell BrahMos missiles to Indonesia during Prime Minister Modi's visit to Jakarta.",
+          "impact": "positive",
+          "thesis": "Securing export deals like the BrahMos sale drastically expands the order pipelines and revenue visibility for Indian aerospace and defence firms. This structural shift from defence importer to exporter drives positive sentiment and valuation expansion for listed Indian defence equities.",
+          "affected_segments": [
+            "Defence Manufacturing",
+            "Aerospace"
+          ],
+          "sources": [
+            {
+              "title": "BrahMos for Indonesia: PM Modi's Jakarta visit delivers major defence breakthrough",
+              "url": "https://www.msn.com/en-in/news/other/brahmos-for-indonesia-pm-modi-s-jakarta-visit-delivers-major-defence-breakthrough/ar-AA27nIeo?ocid=BingNewsVerp"
+            }
+          ]
+        },
+        {
+          "sector": "Energy",
+          "event": "The conflict involving Iran and the Israel-US is causing supply disruptions in the Strait of Hormuz, tightening natural gas and LPG shipments to India.",
+          "impact": "negative",
+          "thesis": "Supply-side blockages in the crucial Strait of Hormuz route escalate the procurement costs of imported liquefied natural gas and LPG. This margin squeeze negatively impacts Indian city gas distributors, fertilizer companies, and public sector utility equities while adding pressure on domestic bond yields through fuel-driven inflation.",
+          "affected_segments": [
+            "Natural Gas Utilities",
+            "LPG Distribution"
+          ],
+          "sources": [
+            {
+              "title": "How US-Iran war is causing gas crisis in India? Sectors and stocks that are likely to be impacted",
+              "url": "https://www.msn.com/en-in/money/markets/how-us-iran-war-is-causing-gas-crisis-in-india-sectors-and-stocks-that-are-likely-to-be-impacted/ar-AA1YphRt?ocid=BingNewsVerp"
+            }
+          ]
+        }
+      ]
+    },
+    "error": null,
+    "ran_at": "2026-07-20T04:52:48.185367Z"
+  },
+  "screener": {
+    "agent_id": "screener",
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "stock": "HDFC Bank Limited",
+          "sector": "Financial Services",
+          "valuation": "cheap",
+          "valuation_note": "The stock appears attractively valued with a trailing P/E of 17.51 and a low forward P/E of 12.47 compared to historical standards.",
+          "financial_health": "The bank maintains solid fundamentals with a strong profit margin of 26.79%, an ROE of 13.84%, and no reported debt-to-equity ratio.",
+          "dividend": "consistent with a 1.59% yield",
+          "moat": "strong",
+          "bull_case": "Continued credit growth and a corporate loan revival should help offset current net interest margin pressures.",
+          "bear_case": "Lagging deposit growth and ongoing integration challenges could continue to contract margins and depress short-term earnings.",
+          "risk_score": 3,
+          "risk_score_reason": "robust deposit franchise",
+          "sources": [
+            {
+              "title": "HDFC Bank, ICICI Bank Q1 preview: Will strong credit demand offset margin contraction?",
+              "url": "https://www.financialexpress.com/business/industry/hdfc-bank-icici-bank-q1-preview-will-strong-credit-demand-offset-margin-contraction/4295063/"
+            },
+            {
+              "title": "Q1 FY27 Outlook: Top six private banks bet on corporate credit revival as bond market loses pricing edge",
+              "url": "https://www.moneycontrol.com/banking/q1-fy27-outlook-top-six-private-banks-bet-on-corporate-credit-revival-as-bond-market-loses-pricing-edge-article-13978116.html"
+            }
+          ]
+        },
+        {
+          "stock": "ICICI Bank Limited",
+          "sector": "Financial Services",
+          "valuation": "fair",
+          "valuation_note": "The bank is fairly valued at a trailing P/E of 19.46 and a P/B of 2.87 given its industry-leading growth profile.",
+          "financial_health": "Financial health is strong with an ROE of 16.07%, a profit margin of 25.14%, and unavailable debt-to-equity data.",
+          "dividend": "highly generous with an 83.00% yield",
+          "moat": "strong",
+          "bull_case": "The bank continues to outperform major peers in credit growth and has become the second-largest weighted stock in the Nifty 50.",
+          "bear_case": "Intense competition for deposits may drive up funding costs and contract net interest margins.",
+          "risk_score": 3,
+          "risk_score_reason": "stable credit profile",
+          "sources": [
+            {
+              "title": "ICICI Bank pips Reliance Industries to become second-largest weighted stock in Nifty 50 despite smaller market cap",
+              "url": "https://www.msn.com/en-in/money/markets/icici-bank-pips-reliance-industries-to-become-second-largest-weighted-stock-in-nifty-50-despite-smaller-market-cap/ar-AA25aq9i?ocid=BingNewsVerp"
+            },
+            {
+              "title": "Banking stocks tomorrow: HDFC Bank, ICICI Bank, Kotak Mahindra Bank, PNB - Experts predict Monday's opening after Q1 results",
+              "url": "https://www.msn.com/en-in/money/top-stocks/banking-stocks-tomorrow-hdfc-bank-icici-bank-kotak-mahindra-bank-pnb-experts-predict-monday-s-opening-after-q1-results/ar-AA28dqqG?ocid=BingNewsVerp"
+            }
+          ]
+        },
+        {
+          "stock": "Infosys Limited",
+          "sector": "Technology",
+          "valuation": "cheap",
+          "valuation_note": "The stock trades at a cheap valuation relative to historical levels with a trailing P/E of 14.49 and a P/B of 4.69.",
+          "financial_health": "The company has stellar financial health, featuring an ROE of 31.44%, low debt-to-equity of 9.83, and a profit margin of 16.43%.",
+          "dividend": "solid 4.56% yield",
+          "moat": "strong",
+          "bull_case": "A global recovery in IT outsourcing and digital transformation services should support long-term compounding.",
+          "bear_case": "Slowing tech spending in key Western markets could drag down near-term revenue growth.",
+          "risk_score": 2,
+          "risk_score_reason": "very low debt",
+          "sources": [
+            {
+              "title": "ITC, IOC, Infosys, Wipro among top 15 NSE 500 dividend yield stocks \u2013 check list",
+              "url": "https://www.msn.com/en-in/money/investment/itc-ioc-infosys-wipro-among-top-15-nse-500-dividend-yield-stocks-check-list/ar-AA24N42q?ocid=BingNewsVerp"
+            },
+            {
+              "title": "HAL, Infosys, ITC, PFC, LIC, L&T, BEML among top-10 techno-fund picks for up to 32% upside",
+              "url": "https://www.msn.com/en-in/money/topstories/hal-infosys-itc-pfc-lic-l-t-beml-among-top-10-techno-fund-picks-for-up-to-32-upside/ar-AA1YrmUN?ocid=BingNewsVerp"
+            }
+          ]
+        },
+        {
+          "stock": "ITC Limited",
+          "sector": "Consumer Defensive",
+          "valuation": "fair",
+          "valuation_note": "The stock is fairly valued with a trailing P/E of 17.00 and a P/B of 4.85.",
+          "financial_health": "ITC displays exceptional financial health with an ROE of 29.34%, an extremely low debt-to-equity of 3.29, and a profit margin of 26.23%.",
+          "dividend": "highly attractive 5.70% yield",
+          "moat": "strong",
+          "bull_case": "Continued margin expansion in the non-cigarette FMCG segment and steady cash flows from the core tobacco business provide defensive strength.",
+          "bear_case": "Potential regulatory tax hikes on cigarettes and recent revenue growth contraction present persistent headwinds.",
+          "risk_score": 2,
+          "risk_score_reason": "defensive cash flows",
+          "sources": [
+            {
+              "title": "Parag Parikh Flexi Cap increased stake in ITC, TCS, HCL Technologies, and 14 other stocks in June",
+              "url": "https://www.msn.com/en-in/money/top-stocks/parag-parikh-flexi-cap-increased-stake-in-itc-tcs-hcl-technologies-and-14-other-stocks-in-june/ar-AA27sYAP?ocid=BingNewsVerp"
+            },
+            {
+              "title": "ITC, IOC, Infosys, Wipro among top 15 NSE 500 dividend yield stocks \u2013 check list",
+              "url": "https://www.msn.com/en-in/money/investment/itc-ioc-infosys-wipro-among-top-15-nse-500-dividend-yield-stocks-check-list/ar-AA24N42q?ocid=BingNewsVerp"
+            }
+          ]
+        },
+        {
+          "stock": "Power Grid Corporation of India Limited",
+          "sector": "Utilities",
+          "valuation": "cheap",
+          "valuation_note": "The utility trades cheaply at a trailing P/E of 14.33 and a P/B of 2.67.",
+          "financial_health": "Despite a high debt-to-equity ratio of 150.99 due to capital-intensive operations, it delivers a strong 34.08% profit margin and an ROE of 16.49%.",
+          "dividend": "strong 4.32% yield",
+          "moat": "strong",
+          "bull_case": "Its critical role in transmitting green energy ensures robust pipeline expansion and regulatory-approved returns.",
+          "bear_case": "Any unexpected shifts in regulatory tariff structures or project execution delays could hurt profitability.",
+          "risk_score": 3,
+          "risk_score_reason": "regulated utility cashflows",
+          "sources": [
+            {
+              "title": "Top stocks to buy, sell or hold today: ITC, Infosys, TCS, HDFC Asset Management, Tata Power and others",
+              "url": "https://www.msn.com/en-in/money/markets/top-stocks-to-buy-sell-or-hold-today-itc-infosys-tcs-hdfc-asset-management-tata-power-and-others/ar-AA24Hh2g?ocid=BingNewsVerp"
+            }
+          ]
+        }
+      ],
+      "portfolio_note": "These blue-chip companies provide a highly stable mix of defensive sectors like consumer defensive and utilities alongside long-term compounders in technology and banking. This composition is ideally suited for a low-to-moderate risk investor over a 13-year horizon, relying on robust cash flows, high ROEs, and healthy dividend yields to systematically build wealth for financial independence.",
+      "caveat": "This analysis is for educational purposes only and does not constitute SEBI-registered financial or investment advice."
+    },
+    "error": null,
+    "ran_at": "2026-07-20T04:52:55.800267Z"
+  },
+  "startups@portfolio": {
+    "agent_id": "startups",
+    "ok": false,
+    "data": null,
+    "error": "openrouter: all OpenRouter models failed \u2014 openai/gpt-oss-120b:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: openai/gpt-oss-120b', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} ; meta-llama/llama-3.3-70b-instruct:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} | gemini: all Gemini models failed \u2014 gemini-3.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 17.348533888s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}} ; gemini-flash-latest: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 17.187446167s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}} ; gemini-2.5-flash-lite: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}",
+    "ran_at": "2026-07-20T06:36:44.111514Z"
+  },
+  "sectors@portfolio": {
+    "agent_id": "sectors",
+    "ok": true,
+    "data": {
+      "sector_map": [
+        {
+          "sector": "Financial Services",
+          "holdings": [
+            "SBI Life Insurance",
+            "The Federal Bank"
+          ],
+          "weight_pct": "27.1%",
+          "read": "The sector is navigating structural post-pandemic growth and digital premium integration, but faces a consolidation phase in valuation and cost metrics heading into 2026."
+        },
+        {
+          "sector": "Technology",
+          "holdings": [
+            "KFin Technologies",
+            "Tata Elxsi"
+          ],
+          "weight_pct": "21.7%",
+          "read": "The sector is experiencing selective growth as structural digitization and financial platform outsourcing tailwinds persist amid global corporate IT spending caution."
+        },
+        {
+          "sector": "Healthcare",
+          "holdings": [
+            "Park Medi World",
+            "Sun Pharma Inds."
+          ],
+          "weight_pct": "20.0%",
+          "read": "The sector remains in a defensive expansion phase, buoyed by consistent domestic healthcare consumption and resilient formulation export pipelines."
+        },
+        {
+          "sector": "Basic Materials",
+          "holdings": [
+            "Welspun Corp"
+          ],
+          "weight_pct": "17.1%",
+          "read": "The sector is in a robust infrastructure-led cyclical upswing supported by firm domestic industrial pipe demand and positive metal market sentiment."
+        },
+        {
+          "sector": "Precious Metals",
+          "holdings": [
+            "TATSILV"
+          ],
+          "weight_pct": "14.1%",
+          "read": "Precious metals are in a tactical hedging cycle, serving as a non-correlated safe haven asset class during periods of macroeconomic volatility."
+        }
+      ],
+      "concentrations": [
+        {
+          "exposure": "Indian Financialization and Domestic Capital Flows",
+          "holdings": [
+            "SBI Life Insurance",
+            "The Federal Bank",
+            "KFin Technologies"
+          ],
+          "severity": "high",
+          "detail": "This combined 38.8% allocation acts as a single large bet on domestic retail savings migrating into financial assets, insurance, and equities. Any systematic downturn in domestic liquidity or retail trading volumes would adversely impact deposit growth, insurance distribution, and registrar transaction processing simultaneously."
+        },
+        {
+          "exposure": "Industrial Commodities and Metal Cycles",
+          "holdings": [
+            "Welspun Corp",
+            "TATSILV"
+          ],
+          "severity": "moderate",
+          "detail": "With 31.2% of the book allocated across steel pipes and physical silver, the portfolio has material sensitivity to raw metal prices and global industrial demand cycles. A deceleration in global infrastructure spend or sudden supply chain shifts would directly impact these capital-heavy holdings."
+        }
+      ],
+      "hidden_correlations": [
+        {
+          "issue": "High-Beta Platform and Financial Services Alignment",
+          "detail": "KFin Technologies and The Federal Bank look diversified across tech and banking but are fundamentally correlated to domestic retail credit expansion and capital market inflows."
+        },
+        {
+          "issue": "High Valuation Premium Vulnerability",
+          "detail": "SBI Life and KFin Technologies trade at premium trailing P/E multiples of 73.17 and 44.23 respectively, aligning their performance with market liquidity rather than sector-specific operational metrics."
+        }
+      ],
+      "macro_shocks": [
+        {
+          "event": "Nomura's Life Insurance Sector Outlook for 2026",
+          "impact": "mixed",
+          "which_holdings": [
+            "SBI Life Insurance"
+          ],
+          "sources": [
+            {
+              "title": "SBI Life, Max Financial, HDFC Life & ICICI Pru Life: Nomura shares life insurance sector outlook for 2026",
+              "url": "https://www.msn.com/en-in/money/topstories/sbi-life-max-financial-hdfc-life-icici-pru-life-nomura-shares-life-insurance-sector-outlook-for-2026/ar-AA1TIXK2"
+            }
+          ]
+        },
+        {
+          "event": "SEBI Analyst July Metal Sector Outlook Bullish Call",
+          "impact": "positive",
+          "which_holdings": [
+            "Welspun Corp"
+          ],
+          "sources": [
+            {
+              "title": "July Metal Sector Outlook: SEBI RA Flags JSW Steel, Tata Steel, Welspun, Vedanta As Top Picks",
+              "url": "https://www.msn.com/en-us/money/top-stocks/july-metal-sector-outlook-sebi-ra-flags-jsw-steel-tata-steel-welspun-vedanta-as-top-picks/ar-AA1HS3bB?ocid=BingNewsVerp"
+            }
+          ]
+        }
+      ]
+    },
+    "error": null,
+    "ran_at": "2026-07-20T06:36:59.894596Z"
+  },
+  "policy@portfolio": {
+    "agent_id": "policy",
+    "ok": false,
+    "data": null,
+    "error": "openrouter: all OpenRouter models failed \u2014 openai/gpt-oss-120b:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: openai/gpt-oss-120b', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} ; meta-llama/llama-3.3-70b-instruct:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} | gemini: all Gemini models failed \u2014 gemini-3.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 6.228447536s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}} ; gemini-flash-latest: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 6.073010441s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}} ; gemini-2.5-flash-lite: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}",
+    "ran_at": "2026-07-20T06:36:55.211386Z"
+  },
+  "screener@portfolio": {
+    "agent_id": "screener",
+    "ok": false,
+    "data": null,
+    "error": "openrouter: all OpenRouter models failed \u2014 openai/gpt-oss-120b:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: openai/gpt-oss-120b', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} ; meta-llama/llama-3.3-70b-instruct:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} | gemini: all Gemini models failed \u2014 gemini-3.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 55.517152348s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}} ; gemini-flash-latest: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 55.349289413s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}} ; gemini-2.5-flash-lite: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}",
+    "ran_at": "2026-07-20T06:37:06.158374Z"
+  },
+  "pm@portfolio": {
+    "agent_id": "pm",
+    "ok": false,
+    "data": null,
+    "error": "openrouter: all OpenRouter models failed \u2014 openai/gpt-oss-120b:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: openai/gpt-oss-120b', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} ; meta-llama/llama-3.3-70b-instruct:free: Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct', 'code': 404}, 'user_id': 'user_3GgZvfKU1di9VKqDKsmBzYEfxCP'} | gemini: all Gemini models failed \u2014 gemini-3.5-flash: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 46.855904408s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '46s'}]}} ; gemini-flash-latest: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.5-flash\\nPlease retry in 46.686416457s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '46s'}]}} ; gemini-2.5-flash-lite: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}",
+    "ran_at": "2026-07-20T06:37:14.839775Z"
+  }
+}

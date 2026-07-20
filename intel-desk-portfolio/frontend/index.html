@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Desk — India Market Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+:root{--paper:#F1EFE9;--card:#FBFAF7;--ink:#212721;--faint:#6C7268;--line:#D8D4C8;
+--marigold:#D98E04;--teal:#205A63;--risk:#A63A2B;--green:#3E6B3A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:26px 20px 60px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;
+display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+text-transform:uppercase;color:var(--marigold);width:100%}
+h1{font-family:'Newsreader',serif;font-size:clamp(30px,6vw,44px);margin:6px 0 0}
+.micro{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+text-transform:uppercase;color:var(--faint)}
+button{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.05em;
+border-radius:6px;cursor:pointer}
+#runAll{font-size:13px;background:var(--ink);color:var(--paper);border:none;padding:12px 22px}
+#runAll:disabled{background:var(--faint);cursor:wait}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:16px}
+.railItem{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px;background:var(--line)}
+.dot.searching{background:var(--marigold);animation:pulse 1.2s infinite}
+.dot.done{background:var(--green)}.dot.error{background:var(--risk)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h2{font-family:'Newsreader',serif;font-size:24px;margin:34px 0 4px;
+border-bottom:1px solid var(--ink);padding-bottom:8px;
+display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h2 button{font-size:11px;background:transparent;border:1px solid var(--ink);
+padding:6px 12px;color:var(--ink);white-space:nowrap}
+h2 button.running{border-color:var(--risk);color:var(--risk);font-weight:600;
+animation:pulse 1.2s infinite;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:16px 18px;margin:12px 0}
+h3{font-family:'Newsreader',serif;font-size:19px;margin:0}
+p{font-size:13.5px;line-height:1.55;margin:8px 0 0}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;
+display:inline-block;margin:2px 4px 2px 0}
+.good{background:#E6EDE2;color:var(--green)}.bad{background:#F2E2DD;color:var(--risk)}
+.mid{background:#EDE7D6;color:#8A6D1B}.info{background:#DFE8EA;color:var(--teal)}
+a{color:var(--teal);text-decoration:none;font-family:'IBM Plex Mono',monospace;
+font-size:11px;border-bottom:1px solid var(--line);margin-right:10px}
+.big{font-family:'Newsreader',serif;font-size:34px;font-weight:700}
+.caveat{color:var(--risk);font-style:italic}
+.err{color:var(--risk)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:14px;
+font-size:12px;color:var(--faint)}
+/* --- portfolio panel --- */
+#runPortfolio{font-size:13px;background:var(--teal);color:var(--paper);border:none;padding:12px 22px}
+#runPortfolio:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}
+.drop{border:2px dashed var(--line);border-radius:10px;background:var(--card);
+padding:26px 18px;text-align:center;margin:16px 0;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--marigold);background:#FDF8EE}
+.drop p{margin:6px 0 0;color:var(--faint);font-size:12.5px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
+text-transform:uppercase;color:var(--faint);text-align:left;padding:6px 6px;
+border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:3px 4px;border-bottom:1px solid var(--line)}
+td input,td select{width:100%;min-width:64px;border:1px solid transparent;background:transparent;
+font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;color:var(--ink);padding:5px 4px;border-radius:4px}
+td input:focus,td select:focus{outline:none;border-color:var(--marigold);background:#fff}
+.tblWrap{overflow-x:auto}
+.rowDel{background:transparent;border:none;color:var(--risk);font-size:15px;padding:0 6px}
+.btnRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btnRow button{font-size:11px;padding:9px 14px;border:1px solid var(--ink);
+background:transparent;color:var(--ink)}
+.btnRow button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btnRow button.danger{border-color:var(--risk);color:var(--risk)}
+.notice{font-size:12.5px;padding:10px 12px;border-radius:6px;margin-top:10px}
+.notice.warn{background:#F6EEDD;color:#8A6D1B}
+.notice.err{background:#F2E2DD;color:var(--risk)}
+.notice.ok{background:#E6EDE2;color:var(--green)}
+ul.flags{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+ul.flags li{margin:3px 0}
+.flagHead{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
+text-transform:uppercase;margin-top:10px}
+.green{color:var(--green)}.red{color:var(--risk)}
+/* --- chat --- */
+#chatLog{max-height:460px;overflow-y:auto;margin-top:10px}
+.msg{margin:10px 0;padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.55}
+.msg.you{background:#E7EBE4;margin-left:36px}
+.msg.desk{background:var(--card);border:1px solid var(--line)}
+.chatBar{display:flex;gap:8px;margin-top:12px}
+.chatBar input{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:8px;
+font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;background:var(--card);color:var(--ink)}
+.chatBar input:focus{outline:none;border-color:var(--marigold)}
+.chatBar button{background:var(--ink);color:var(--paper);border:none;padding:11px 18px;font-size:12px}
+.chatBar button:disabled{background:var(--faint);cursor:wait}
+.suggest{margin-top:8px}
+.suggest button{font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;background:transparent;
+border:1px solid var(--line);color:var(--faint);padding:5px 10px;margin:3px 4px 0 0;border-radius:14px}
+.suggest button:hover{border-color:var(--marigold);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">India market intelligence · five agents · live web search via DDG</div>
+    <h1>The Desk</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="runAll">RUN MORNING BRIEF</button>
+      <button id="runPortfolio" disabled title="Upload a portfolio first">ANALYSE PORTFOLIO</button>
+    </div>
+    <div class="micro" id="stamp" style="width:100%"></div>
+  </header>
+
+  <section id="portfolioPanel">
+    <h2><span>Your Portfolio<div class="micro">Drop a screenshot — holdings are extracted for you to check</div></span></h2>
+    <div id="portfolioBody"></div>
+  </section>
+
+  <div class="rail" id="rail"></div>
+  <main id="psections"></main>
+  <section id="chatPanel" style="display:none">
+    <h2><span>Ask the Desk<div class="micro">Grounded in your holdings and the reports above</div></span></h2>
+    <div id="chatLog"></div>
+    <div class="chatBar">
+      <input id="chatInput" placeholder="e.g. What are the red flags on my small-cap fund?" autocomplete="off">
+      <button id="chatSend">ASK</button>
+    </div>
+    <div class="suggest" id="chatSuggest"></div>
+  </section>
+  <main id="sections"></main>
+
+  <footer>Research aid, not advice. Agent output is AI-generated from live web
+  search and can be wrong or stale; verify sources before acting. Short-horizon
+  FX views are directional guesses, not forecasts. Consult a SEBI-registered
+  adviser for investment decisions.</footer>
+</div>
+
+<script>
+const API = "";           // same origin — backend serves this page
+const state = {
+  agents: [], status: {}, data: {},          // morning brief
+  portfolio: null, review: null,             // uploaded holdings
+  pstatus: {}, pdata: {},                    // portfolio-mode reports
+  chat: []
+};
+const briefAgents = () => state.agents.filter(a => (a.modes||["brief"]).includes("brief"));
+const pfAgents    = () => state.agents.filter(a => (a.modes||[]).includes("portfolio"));
+const money = v => (v === null || v === undefined || v === "") ? "—"
+  : "\u20B9" + Number(v).toLocaleString("en-IN");
+const list = (arr, cls) => (arr && arr.length)
+  ? `<ul class="flags ${cls||""}">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+  : `<p style="color:var(--faint);font-size:12.5px">none flagged</p>`;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function tone(v){
+  v = String(v || "").toLowerCase();
+  if (/positive|tailwind|appreciation|inflection|inr-positive|bullish|cheap|strong/.test(v)) return "good";
+  if (/negative|headwind|depreciation|inr-negative|bearish|expensive|weak/.test(v)) return "bad";
+  if (/mixed|rangebound|emerging|fair|moderate/.test(v)) return "mid";
+  return "info";
+}
+const tag = v => `<span class="tag ${tone(v)}">${esc(v)}</span>`;
+const links = srcs => (srcs || []).filter(s => s.url || s.source_url).map(s =>
+  `<a href="${esc(s.url || s.source_url)}" target="_blank" rel="noreferrer">↗ ${esc(s.title || s.source_title || "source")}</a>`
+).join("");
+
+/* ---- per-agent renderers, keyed by agent id ---- */
+const render = {
+  startups: d => (d.items || []).map(it => `<div class="card">
+    <h3>${esc(it.field)} ${tag(it.maturity)}</h3>
+    <p>${esc(it.why_now)}</p>
+    <p><b>Analog:</b> ${esc(it.analog)}</p>
+    <p><b>India angle:</b> ${esc(it.india_angle)}</p>
+    <p>${links(it.sources)}</p></div>`).join(""),
+
+  sectors: d => (d.items || []).map(it => `<div class="card">
+    <h3>${esc(it.sector)} ${tag(it.impact)}</h3>
+    <p><b>${esc(it.event)}</b></p>
+    <p>${esc(it.thesis)}</p>
+    <p>${(it.affected_segments || []).map(tag).join("")}</p>
+    <p>${links(it.sources)}</p></div>`).join(""),
+
+  policy: d => (d.items || []).map(it => `<div class="card">
+    <h3>${esc(it.policy)} ${tag(it.region)} ${tag(it.direction)}</h3>
+    <p>${esc(it.detail)}</p>
+    <p><b>Affected:</b> ${esc((it.affected || []).join(", "))}</p>
+    <p>${links(it.sources)}</p></div>`).join(""),
+
+  fx: d => `<div class="card">
+    <div class="micro">USD/INR spot</div><div class="big">${esc(d.current_level)}</div>
+    <p>${tag(d.view)} <span class="micro">range</span>
+      <b>${esc(d.range_low)} – ${esc(d.range_high)}</b>
+      ${tag("confidence: " + d.confidence)}</p>
+    <p>${esc(d.probability_note)}</p>
+    <div class="micro" style="margin-top:10px">Drivers</div>
+    ${(d.drivers || []).map(dr =>
+      `<p>${tag(dr.direction)} ${esc(dr.driver)} ${links([dr])}</p>`).join("")}
+    <p class="caveat">⚠ ${esc(d.caveat)}</p></div>`,
+
+  screener: d => (d.items || []).map(it => `<div class="card">
+    <h3>${esc(it.stock)} ${tag(it.sector)} ${tag(it.valuation)} ${tag("moat: " + it.moat)}</h3>
+    <p>${esc(it.valuation_note)}</p>
+    <p><b>Health:</b> ${esc(it.financial_health)}</p>
+    <p><b>Dividend:</b> ${esc(it.dividend)} &nbsp; <b>Risk:</b> ${esc(it.risk_score)}</p>
+    <p><b>Bull:</b> ${esc(it.bull_case)}</p>
+    <p><b>Bear:</b> ${esc(it.bear_case)}</p>
+    <p>${links(it.sources)}</p></div>`).join("")
+    + `<div class="card"><p>${esc(d.portfolio_note)}</p>
+    <p class="caveat">⚠ ${esc(d.caveat)}</p></div>`,
+};
+
+/* ---- portfolio-mode renderers (different JSON shape to brief mode) ---- */
+const prender = {
+  pm: d => {
+    const h = d.portfolio_health || {};
+    return `<div class="card">
+      <h3>${esc(h.headline)}</h3>
+      <p><b>Diversification:</b> ${esc(h.diversification)}</p>
+      <p><b>Concentration:</b> ${esc(h.concentration_risk)}</p>
+      <p><b>Vs your stated risk tolerance:</b> ${esc(h.risk_vs_stated_tolerance)}</p>
+      <p><b>Goal fit:</b> ${esc(h.goal_fit)}</p>
+      <p><b>Liquidity:</b> ${esc(h.liquidity_note)}</p></div>`
+    + (d.holdings || []).map(it => `<div class="card">
+      <h3>${esc(it.name)} ${tag(it.kind)} ${tag((it.weight_pct||"?") + "% of book")}</h3>
+      <div class="flagHead green">Green flags</div>${list(it.green_flags)}
+      <div class="flagHead red">Red flags</div>${list(it.red_flags)}
+      <p><b>Cost &amp; structure:</b> ${esc(it.cost_and_structure)}</p>
+      <p><b>Quality:</b> ${esc(it.quality_read)}</p>
+      <p><b>Argues for keeping:</b> ${esc(it.what_argues_for_holding)}</p>
+      <p><b>Argues against:</b> ${esc(it.what_argues_against)}</p>
+      <p><b>What would change the picture:</b> ${esc(it.what_would_change_the_picture)}</p>
+      <p>${links(it.sources)}</p></div>`).join("")
+    + (d.overlaps || []).map(o => `<div class="card">
+      <h3>Overlap: ${esc(o.issue)}</h3>
+      <p>${esc(o.detail)}</p>
+      <p>${(o.holdings || []).map(tag).join("")}</p></div>`).join("")
+    + (d.gaps || []).map(g => `<div class="card">
+      <h3>Gap: ${esc(g.missing)}</h3><p>${esc(g.why_it_matters)}</p></div>`).join("")
+    + `<div class="card"><h3>Questions for your adviser</h3>
+      ${list(d.questions_for_your_adviser)}
+      <p class="caveat">\u26A0 ${esc(d.caveat)}</p></div>`;
+  },
+
+  screener: d => (d.items || []).map(it => `<div class="card">
+    <h3>${esc(it.stock)} ${tag(it.sector)} ${tag(it.valuation)} ${tag(it.quality_verdict)}</h3>
+    <p>${esc(it.valuation_note)}</p>
+    <div class="flagHead green">Green flags</div>${list(it.green_flags)}
+    <div class="flagHead red">Red flags</div>${list(it.red_flags)}
+    <p><b>Moat:</b> ${esc(it.moat)}</p>
+    <p><b>Watch:</b> ${esc((it.watch_metrics || []).join(", "))}</p>
+    <p>${links(it.sources)}</p></div>`).join("")
+    + `<p class="caveat">\u26A0 ${esc(d.caveat)}</p>`,
+
+  sectors: d => (d.sector_map || []).map(s2 => `<div class="card">
+      <h3>${esc(s2.sector)} ${tag((s2.weight_pct||"?") + " weight")}</h3>
+      <p>${esc(s2.read)}</p>
+      <p>${(s2.holdings || []).map(tag).join("")}</p></div>`).join("")
+    + (d.concentrations || []).map(c => `<div class="card">
+      <h3>Concentration: ${esc(c.exposure)} ${tag(c.severity)}</h3>
+      <p>${esc(c.detail)}</p>
+      <p>${(c.holdings || []).map(tag).join("")}</p></div>`).join("")
+    + (d.hidden_correlations || []).map(c => `<div class="card">
+      <h3>Hidden correlation: ${esc(c.issue)}</h3><p>${esc(c.detail)}</p></div>`).join("")
+    + (d.macro_shocks || []).map(m => `<div class="card">
+      <h3>${esc(m.event)} ${tag(m.impact)}</h3>
+      <p>${(m.which_holdings || []).map(tag).join("")}</p>
+      <p>${links(m.sources)}</p></div>`).join(""),
+
+  policy: d => (d.items || []).map(it => `<div class="card">
+      <h3>${esc(it.policy)} ${tag(it.region)} ${tag(it.direction)} ${tag(it.status)}</h3>
+      <p>${esc(it.detail)}</p>
+      <p><b>Hits:</b> ${(it.affected_holdings || []).map(tag).join("")}</p>
+      <p>${links(it.sources)}</p></div>`).join("")
+    + (d.tax_notes || []).map(t => `<div class="card">
+      <h3>Tax: ${esc(t.instrument)}</h3>
+      <p>${esc(t.treatment)}</p>
+      <p><b>Why it matters:</b> ${esc(t.why_it_matters)}</p></div>`).join("")
+    + `<p class="caveat">\u26A0 ${esc(d.caveat)}</p>`,
+
+  startups: d => (d.items || []).map(it => `<div class="card">
+      <h3>${esc(it.holding)} ${tag(it.sector)} ${tag("threat: " + it.threat_level)}</h3>
+      <p>${esc(it.why_it_matters)}</p>
+      <p><b>Horizon:</b> ${esc(it.time_horizon)}</p>
+      ${(it.challengers || []).map(c =>
+        `<p>\u2022 <b>${esc(c.name)}</b> — ${esc(c.what_they_do)}
+         <span class="micro">${esc(c.funding_signal)}</span></p>`).join("")}
+      <p>${links(it.sources)}</p></div>`).join("")
+    + `<p class="caveat">\u26A0 ${esc(d.caveat)}</p>`,
+};
+
+/* ---- ui ---- */
+function drawRail(){
+  document.getElementById("rail").innerHTML = briefAgents().map(a => {
+    const st = state.status[a.id] || "idle";
+    const label = {idle:"standing by", searching:"searching web…",
+                   done:"report filed", error:"failed — retry"}[st];
+    return `<div class="railItem">
+      <span class="dot ${st}"></span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600">${esc(a.persona)}</span>
+      <div class="micro" style="margin-top:4px">${label}</div></div>`;
+  }).join("");
+}
+
+function drawSections(){
+  document.getElementById("sections").innerHTML = briefAgents().map(a => {
+    const d = state.data[a.id];
+    let body;
+    if (d && d.ok) body = (render[a.id] || (() => ""))(d.data);
+    else if (d && !d.ok) body = `<div class="card"><p class="err">Agent failed: ${esc(d.error)}. Try again.</p></div>`;
+    else body = `<p style="color:var(--faint)">No report yet. Run this agent or press "Run morning brief".</p>`;
+    return `<section>
+      <h2><span>${esc(a.label)}<div class="micro">${esc(a.description)}</div></span>
+      <button onclick="runOne('${a.id}')"
+        class="${state.status[a.id] === 'searching' ? 'running' : ''}"
+        ${state.status[a.id] === 'searching' ? 'disabled' : ''}>
+        ${state.status[a.id] === 'searching' ? 'running…' : (d ? 'refresh' : 'run')}</button></h2>
+      ${body}</section>`;
+  }).join("");
+}
+
+/* ---- api calls ---- */
+async function runOne(id){
+  state.status[id] = "searching"; drawRail(); drawSections();
+  try {
+    const res = await fetch(`${API}/api/run/${id}`, {method: "POST"});
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const report = await res.json();
+    state.data[id] = report;
+    state.status[id] = report.ok ? "done" : "error";
+  } catch (e) {
+    state.data[id] = {ok: false, error: e.message};
+    state.status[id] = "error";
+  }
+  drawRail(); drawSections();
+}
+
+async function runAll(){
+  const btn = document.getElementById("runAll");
+  btn.disabled = true; btn.textContent = "AGENTS WORKING…";
+  await Promise.all(briefAgents().map(a => runOne(a.id)));
+  document.getElementById("stamp").textContent =
+    "last filed " + new Date().toLocaleString();
+  btn.disabled = false; btn.textContent = "RUN MORNING BRIEF";
+}
+
+async function loadStored(){
+  // Restore last saved reports so a page refresh shows previous results
+  // without re-running any agents.
+  try {
+    const res = await fetch(`${API}/api/reports`);
+    if (!res.ok) return;
+    const stored = await res.json();
+    let newest = null;
+    for (const [id, report] of Object.entries(stored)) {
+      if (id.endsWith("@portfolio")) {          // portfolio run, not the brief
+        const base = id.replace("@portfolio", "");
+        state.pdata[base] = report;
+        state.pstatus[base] = report.ok ? "done" : "error";
+        continue;
+      }
+      state.data[id] = report;
+      state.status[id] = report.ok ? "done" : "error";
+      if (report.ran_at && (!newest || report.ran_at > newest)) newest = report.ran_at;
+    }
+    if (newest) document.getElementById("stamp").textContent =
+      "last filed " + new Date(newest).toLocaleString() + " (restored)";
+  } catch (e) { /* no stored reports yet — fine */ }
+}
+
+
+/* ================= portfolio: upload -> review -> save ================= */
+
+function drawPortfolio(){
+  const el = document.getElementById("portfolioBody");
+  const dropzone = `
+    <div class="drop" id="drop">
+      <b>Drop a portfolio screenshot here</b>
+      <p>or click to choose &nbsp;·&nbsp; PNG, JPEG or WebP &nbsp;·&nbsp; Groww, Zerodha, Kuvera, any broker</p>
+      <p>Nothing is saved until you have checked the numbers.</p>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>`;
+
+  if (state.review) { el.innerHTML = reviewTable(); wireReview(); return; }
+
+  if (state.portfolio && (state.portfolio.holdings || []).length) {
+    const h = state.portfolio.holdings;
+    el.innerHTML = `<div class="card">
+      <h3>${h.length} holdings on file</h3>
+      <p><b>Invested:</b> ${money(state.portfolio.total_invested)} &nbsp;
+         <b>Current:</b> ${money(state.portfolio.total_value)}</p>
+      <p>${h.map(x => tag(x.name + " " + (x.weight_pct ?? "?") + "%")).join("")}</p>
+      <p class="micro">saved ${state.portfolio.saved_at
+        ? new Date(state.portfolio.saved_at).toLocaleString() : ""}</p>
+      <div class="btnRow">
+        <button onclick="editPortfolio()">edit holdings</button>
+        <button onclick="document.getElementById('fileInput').click()">replace screenshot</button>
+        <button class="danger" onclick="clearPortfolio()">delete portfolio</button>
+      </div></div>` + dropzone;
+  } else {
+    el.innerHTML = dropzone;
+  }
+  wireDrop();
+}
+
+function reviewTable(){
+  const rows = state.review.holdings.map((h, i) => `<tr>
+    <td><select data-i="${i}" data-k="kind">
+      <option value="stock"${h.kind==="stock"?" selected":""}>stock</option>
+      <option value="mf"${h.kind==="mf"?" selected":""}>mf</option></select></td>
+    <td><input data-i="${i}" data-k="name" value="${esc(h.name)}" style="min-width:190px"></td>
+    <td><input data-i="${i}" data-k="ticker" value="${esc(h.ticker ?? "")}" placeholder="ITC.NS"></td>
+    <td><input data-i="${i}" data-k="units" value="${h.units ?? ""}" inputmode="decimal"></td>
+    <td><input data-i="${i}" data-k="invested" value="${h.invested ?? ""}" inputmode="decimal"></td>
+    <td><input data-i="${i}" data-k="current_value" value="${h.current_value ?? ""}" inputmode="decimal"></td>
+    <td><button class="rowDel" data-del="${i}" title="remove">&times;</button></td></tr>`).join("");
+
+  return `<div class="card">
+    <h3>Check these numbers before saving</h3>
+    <div class="notice warn">Screenshot reading is not reliable enough to trust
+    blindly — Indian digit grouping (&#8377;1,04,500) and fund plan suffixes are
+    the usual casualties. A wrong figure here would quietly distort every report
+    below. Fix anything that looks off, then save.</div>
+    ${state.review.unreadable_notes
+      ? `<div class="notice err">Model could not read clearly: ${esc(state.review.unreadable_notes)}</div>` : ""}
+    <div class="tblWrap"><table>
+      <thead><tr><th>type</th><th>name</th><th>ticker</th><th>units</th>
+      <th>invested &#8377;</th><th>current &#8377;</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="btnRow">
+      <button class="primary" id="saveBtn">SAVE PORTFOLIO</button>
+      <button id="addRow">+ add a holding</button>
+      <button id="cancelReview">cancel</button>
+    </div></div>`;
+}
+
+function wireReview(){
+  document.querySelectorAll("#portfolioBody [data-k]").forEach(inp => {
+    inp.oninput = e => {
+      const {i, k} = e.target.dataset;
+      let v = e.target.value.trim();
+      if (["units","invested","current_value"].includes(k)) v = v === "" ? null : Number(v);
+      state.review.holdings[i][k] = (v === "" ? null : v);
+    };
+  });
+  document.querySelectorAll("#portfolioBody [data-del]").forEach(b => {
+    b.onclick = e => {
+      state.review.holdings.splice(Number(e.target.dataset.del), 1);
+      drawPortfolio();
+    };
+  });
+  document.getElementById("addRow").onclick = () => {
+    state.review.holdings.push({kind:"stock",name:"",ticker:null,units:null,
+      avg_cost:null,invested:null,current_value:null,pnl_pct:null});
+    drawPortfolio();
+  };
+  document.getElementById("cancelReview").onclick = () => { state.review = null; drawPortfolio(); };
+  document.getElementById("saveBtn").onclick = savePortfolio;
+}
+
+function wireDrop(){
+  const drop = document.getElementById("drop");
+  const input = document.getElementById("fileInput");
+  if (!drop) return;
+  drop.onclick = () => input.click();
+  input.onchange = () => input.files[0] && uploadImage(input.files[0]);
+  ["dragenter","dragover"].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => {
+    const f = e.dataTransfer.files[0];
+    if (f) uploadImage(f);
+  });
+}
+
+// Paste a screenshot straight from the clipboard (Win+Shift+S then Ctrl+V).
+document.addEventListener("paste", e => {
+  if (state.review) return;
+  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+  if (item) uploadImage(item.getAsFile());
+});
+
+async function uploadImage(file){
+  const el = document.getElementById("portfolioBody");
+  el.innerHTML = `<div class="card"><p>Reading the screenshot…</p></div>`;
+  const body = new FormData();
+  body.append("file", file);
+  try {
+    const res = await fetch(`${API}/api/portfolio/extract`, {method: "POST", body});
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.detail || `HTTP ${res.status}`);
+    if (!json.holdings.length) throw new Error("No holdings found in that image — try a clearer or less cropped screenshot.");
+    state.review = json;
+  } catch (e) {
+    el.innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+    setTimeout(drawPortfolio, 4000);
+    return;
+  }
+  drawPortfolio();
+}
+
+async function savePortfolio(){
+  const clean = state.review.holdings.filter(h => (h.name || "").trim());
+  if (!clean.length) return;
+  const res = await fetch(`${API}/api/portfolio/save`, {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({holdings: clean}),
+  });
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({}));
+    document.getElementById("portfolioBody").innerHTML =
+      `<div class="notice err">${esc(j.detail || "Save failed")}</div>`;
+    return;
+  }
+  state.portfolio = await res.json();
+  state.review = null;
+  drawPortfolio(); drawPortfolioSections(); syncButtons();
+}
+
+function editPortfolio(){
+  state.review = {holdings: state.portfolio.holdings.map(h => ({...h})), unreadable_notes: ""};
+  drawPortfolio();
+}
+
+async function clearPortfolio(){
+  if (!confirm("Delete the stored portfolio, its reports and its embeddings?")) return;
+  await fetch(`${API}/api/portfolio`, {method: "DELETE"});
+  state.portfolio = null; state.pdata = {}; state.pstatus = {};
+  drawPortfolio(); drawPortfolioSections(); syncButtons();
+}
+
+function syncButtons(){
+  const has = !!(state.portfolio && (state.portfolio.holdings || []).length);
+  const btn = document.getElementById("runPortfolio");
+  btn.disabled = !has;
+  btn.title = has ? "" : "Upload a portfolio first";
+  document.getElementById("chatPanel").style.display = has ? "" : "none";
+}
+
+/* ================= portfolio analysis ================= */
+
+function drawPortfolioSections(){
+  const has = !!(state.portfolio && (state.portfolio.holdings || []).length);
+  document.getElementById("psections").innerHTML = !has ? "" : pfAgents().map(a => {
+    const d = state.pdata[a.id];
+    let body;
+    if (d && d.ok) body = (prender[a.id] || (() => ""))(d.data);
+    else if (d && !d.ok) body = `<div class="card"><p class="err">Agent failed: ${esc(d.error)}.</p></div>`;
+    else body = `<p style="color:var(--faint)">Press "Analyse portfolio" to run this desk over your holdings.</p>`;
+    const running = state.pstatus[a.id] === "searching";
+    return `<section>
+      <h2><span>${esc(a.label)} <span class="micro">on your portfolio</span>
+      <div class="micro">${esc(a.description)}</div></span>
+      <button onclick="runPortfolioOne('${a.id}')" class="${running?'running':''}" ${running?'disabled':''}>
+        ${running ? 'running…' : (d ? 'refresh' : 'run')}</button></h2>
+      ${body}</section>`;
+  }).join("");
+}
+
+async function runPortfolioOne(id){
+  // Single-agent portfolio refresh: the backend runs the whole set, so we
+  // just re-run everything and pick this one out. Kept simple on purpose —
+  // free-tier quotas make per-agent endpoints a false economy.
+  await runPortfolioAll([id]);
+}
+
+async function runPortfolioAll(only){
+  const targets = only ? pfAgents().filter(a => only.includes(a.id)) : pfAgents();
+  targets.forEach(a => state.pstatus[a.id] = "searching");
+  const btn = document.getElementById("runPortfolio");
+  btn.disabled = true; btn.textContent = "PM AT WORK…";
+  drawPortfolioSections();
+  try {
+    const res = await fetch(`${API}/api/run-portfolio`, {method: "POST"});
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.detail || `HTTP ${res.status}`);
+    json.reports.forEach(r => {
+      state.pdata[r.agent_id] = r;
+      state.pstatus[r.agent_id] = r.ok ? "done" : "error";
+    });
+  } catch (e) {
+    targets.forEach(a => {
+      state.pdata[a.id] = {ok: false, error: e.message};
+      state.pstatus[a.id] = "error";
+    });
+  }
+  btn.disabled = false; btn.textContent = "ANALYSE PORTFOLIO";
+  drawPortfolioSections(); syncButtons(); drawSuggestions();
+}
+
+/* ================= chat ================= */
+
+const SUGGESTIONS = [
+  "What are the biggest red flags in my portfolio?",
+  "Is my book too concentrated for low-to-moderate risk?",
+  "How do my funds compare structurally to their peers?",
+  "What should I ask my adviser about tax on these holdings?",
+];
+
+function drawSuggestions(){
+  document.getElementById("chatSuggest").innerHTML = state.chat.length ? "" :
+    SUGGESTIONS.map(q => `<button onclick="ask(${JSON.stringify(q).replace(/"/g,'&quot;')})">${esc(q)}</button>`).join("");
+}
+
+function drawChat(){
+  document.getElementById("chatLog").innerHTML = state.chat.map(m => {
+    if (m.role === "you") return `<div class="msg you">${esc(m.text)}</div>`;
+    if (m.error) return `<div class="msg desk"><p class="err">${esc(m.error)}</p></div>`;
+    if (m.pending) return `<div class="msg desk"><p style="color:var(--faint)">Checking your holdings and the reports…</p></div>`;
+    const a = m.answer || {};
+    const pos = a.position || {};
+    return `<div class="msg desk">
+      <p>${esc(a.answer)}</p>
+      ${pos.holding ? `<p class="micro" style="margin-top:8px">${esc(pos.holding)} ·
+        invested ${money(pos.invested)} · current ${money(pos.current_value)} ·
+        ${esc(pos.weight_pct ?? "?")}% of book</p>` : ""}
+      ${(a.what_argues_for_holding||[]).length ? `<div class="flagHead green">Argues for keeping</div>${list(a.what_argues_for_holding)}` : ""}
+      ${(a.what_argues_against||[]).length ? `<div class="flagHead red">Argues against</div>${list(a.what_argues_against)}` : ""}
+      ${(a.peers||[]).map(pr => `<div style="margin-top:10px">
+        <b>${esc(pr.name)}</b> ${tag(pr.type)}
+        <p>${esc(pr.structural_differences)}</p>
+        <p class="micro">${esc(pr.horizon_note)}</p></div>`).join("")}
+      ${a.confidence ? `<p class="micro" style="margin-top:8px">confidence: ${esc(a.confidence)}</p>` : ""}
+      <p>${links(a.sources)}</p>
+      ${a.caveat ? `<p class="caveat">\u26A0 ${esc(a.caveat)}</p>` : ""}
+    </div>`;
+  }).join("");
+  document.getElementById("chatLog").scrollTop = 1e6;
+}
+
+async function ask(question){
+  const q = (question ?? document.getElementById("chatInput").value).trim();
+  if (!q) return;
+  document.getElementById("chatInput").value = "";
+  state.chat.push({role: "you", text: q});
+  const slot = {role: "desk", pending: true};
+  state.chat.push(slot);
+  drawChat(); drawSuggestions();
+  const btn = document.getElementById("chatSend");
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${API}/api/chat`, {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q}),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.detail || `HTTP ${res.status}`);
+    Object.assign(slot, {pending: false, answer: json.answer});
+  } catch (e) {
+    Object.assign(slot, {pending: false, error: e.message});
+  }
+  btn.disabled = false;
+  drawChat();
+}
+
+async function loadPortfolio(){
+  try {
+    const res = await fetch(`${API}/api/portfolio`);
+    const p = await res.json();
+    if (p && (p.holdings || []).length) state.portfolio = p;
+  } catch (e) { /* nothing uploaded yet */ }
+}
+
+async function init(){
+  const res = await fetch(`${API}/api/agents`);
+  state.agents = await res.json();
+  await Promise.all([loadStored(), loadPortfolio()]);
+  drawRail(); drawSections();
+  drawPortfolio(); drawPortfolioSections(); syncButtons();
+  drawChat(); drawSuggestions();
+  document.getElementById("runAll").onclick = runAll;
+  document.getElementById("runPortfolio").onclick = () => runPortfolioAll();
+  document.getElementById("chatSend").onclick = () => ask();
+  document.getElementById("chatInput").onkeydown = e => { if (e.key === "Enter") ask(); };
+}
+init();
+</script>
+</body>
+</html>

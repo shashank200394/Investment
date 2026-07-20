@@ -1,0 +1,96 @@
+{
+  "holdings": [
+    {
+      "kind": "stock",
+      "name": "SBI Life Insurance",
+      "ticker": "SBILIFE.NS",
+      "units": 10.0,
+      "avg_cost": 1964.5,
+      "invested": 19645.0,
+      "current_value": 18089.0,
+      "pnl_pct": -7.92,
+      "weight_pct": 17.2
+    },
+    {
+      "kind": "stock",
+      "name": "Welspun Corp",
+      "ticker": "WELCORP.NS",
+      "units": 11.0,
+      "avg_cost": 1152.83,
+      "invested": 12681.13,
+      "current_value": 17992.7,
+      "pnl_pct": 41.89,
+      "weight_pct": 17.1
+    },
+    {
+      "kind": "stock",
+      "name": "TATSILV",
+      "ticker": "TATSILV.NS",
+      "units": 705.0,
+      "avg_cost": 25.25,
+      "invested": 17801.25,
+      "current_value": 14847.3,
+      "pnl_pct": -16.59,
+      "weight_pct": 14.1
+    },
+    {
+      "kind": "stock",
+      "name": "KFin Technologies",
+      "ticker": "KFINTECH.NS",
+      "units": 14.0,
+      "avg_cost": 835.0,
+      "invested": 11690.0,
+      "current_value": 12272.4,
+      "pnl_pct": 4.98,
+      "weight_pct": 11.7
+    },
+    {
+      "kind": "stock",
+      "name": "Park Medi World",
+      "ticker": null,
+      "units": 40.0,
+      "avg_cost": 249.21,
+      "invested": 9968.4,
+      "current_value": 11308.0,
+      "pnl_pct": 13.44,
+      "weight_pct": 10.8
+    },
+    {
+      "kind": "stock",
+      "name": "Tata Elxsi",
+      "ticker": "TATAELXSI.NS",
+      "units": 3.0,
+      "avg_cost": 4263.7,
+      "invested": 12791.1,
+      "current_value": 10511.1,
+      "pnl_pct": -17.82,
+      "weight_pct": 10.0
+    },
+    {
+      "kind": "stock",
+      "name": "The Federal Bank",
+      "ticker": "FEDERALBNK.NS",
+      "units": 30.0,
+      "avg_cost": 213.5,
+      "invested": 6405.0,
+      "current_value": 10444.5,
+      "pnl_pct": 63.07,
+      "weight_pct": 9.9
+    },
+    {
+      "kind": "stock",
+      "name": "Sun Pharma Inds.",
+      "ticker": "SUNPHARMA.NS",
+      "units": 5.0,
+      "avg_cost": 1875.4,
+      "invested": 9377.0,
+      "current_value": 9721.0,
+      "pnl_pct": 3.67,
+      "weight_pct": 9.2
+    }
+  ],
+  "note": null,
+  "saved_at": "2026-07-20T06:36:03.672531+00:00",
+  "total_invested": 100358.88,
+  "total_value": 105186.0
+}
