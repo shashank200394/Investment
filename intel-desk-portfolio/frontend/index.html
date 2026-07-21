@@ -81,6 +81,10 @@ ul.flags{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
 ul.flags li{margin:3px 0}
 .flagHead{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
 text-transform:uppercase;margin-top:10px}
+.queueList{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.queueItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;
+border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12.5px}
+.queueItem button{padding:4px 8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .green{color:var(--green)}.red{color:var(--risk)}
 /* --- chat --- */
 #chatLog{max-height:460px;overflow-y:auto;margin-top:10px}
@@ -141,7 +145,9 @@ const state = {
   agents: [], status: {}, data: {},          // morning brief
   portfolio: null, review: null,             // uploaded holdings
   pstatus: {}, pdata: {},                    // portfolio-mode reports
-  chat: []
+  chat: [],                                  // chat history
+  screenshotQueue: [],                       // queued screenshots before extraction
+  extracting: false
 };
 const briefAgents = () => state.agents.filter(a => (a.modes||["brief"]).includes("brief"));
 const pfAgents    = () => state.agents.filter(a => (a.modes||[]).includes("portfolio"));
@@ -376,13 +382,24 @@ function drawPortfolio(){
   const el = document.getElementById("portfolioBody");
   const dropzone = `
     <div class="drop" id="drop">
-      <b>Drop a portfolio screenshot here</b>
+      <b>Drop one or more portfolio screenshots here</b>
       <p>or click to choose &nbsp;·&nbsp; PNG, JPEG or WebP &nbsp;·&nbsp; Groww, Zerodha, Kuvera, any broker</p>
-      <p>Nothing is saved until you have checked the numbers.</p>
-      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <p>They stay queued until you press “Extract holdings”.</p>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
     </div>`;
 
   if (state.review) { el.innerHTML = reviewTable(); wireReview(); return; }
+
+  const queueHtml = state.screenshotQueue.length ? `<div class="card">
+    <h3>${state.screenshotQueue.length} screenshot${state.screenshotQueue.length > 1 ? "s" : ""} queued</h3>
+    <ul class="queueList">${state.screenshotQueue.map((f, i) => `
+      <li class="queueItem"><span>${esc(f.name)}</span><button onclick="removeQueuedScreenshot(${i})">remove</button></li>
+    `).join("")}</ul>
+    <div class="btnRow">
+      <button class="primary" id="extractBtn" ${state.extracting ? "disabled" : ""}>${state.extracting ? "extracting…" : "extract holdings"}</button>
+      <button id="clearQueueBtn">clear queue</button>
+    </div>
+  </div>` : "";
 
   if (state.portfolio && (state.portfolio.holdings || []).length) {
     const h = state.portfolio.holdings;
@@ -395,11 +412,11 @@ function drawPortfolio(){
         ? new Date(state.portfolio.saved_at).toLocaleString() : ""}</p>
       <div class="btnRow">
         <button onclick="editPortfolio()">edit holdings</button>
-        <button onclick="document.getElementById('fileInput').click()">replace screenshot</button>
+        <button onclick="document.getElementById('fileInput').click()">add screenshots</button>
         <button class="danger" onclick="clearPortfolio()">delete portfolio</button>
-      </div></div>` + dropzone;
+      </div></div>` + queueHtml + dropzone;
   } else {
-    el.innerHTML = dropzone;
+    el.innerHTML = queueHtml + dropzone;
   }
   wireDrop();
 }
@@ -459,45 +476,112 @@ function wireReview(){
   document.getElementById("saveBtn").onclick = savePortfolio;
 }
 
+function queueScreenshots(files){
+  const valid = Array.from(files || []).filter(f => f && f.type && f.type.startsWith("image/"));
+  if (!valid.length) return;
+  state.screenshotQueue.push(...valid);
+  drawPortfolio();
+}
+
+function removeQueuedScreenshot(index){
+  state.screenshotQueue.splice(index, 1);
+  drawPortfolio();
+}
+
+function clearQueuedScreenshots(){
+  state.screenshotQueue = [];
+  drawPortfolio();
+}
+
 function wireDrop(){
   const drop = document.getElementById("drop");
   const input = document.getElementById("fileInput");
   if (!drop) return;
   drop.onclick = () => input.click();
-  input.onchange = () => input.files[0] && uploadImage(input.files[0]);
+  input.onchange = () => {
+    if (state.review || state.extracting) return;
+    queueScreenshots(input.files);
+    input.value = "";
+  };
   ["dragenter","dragover"].forEach(ev =>
     drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave","drop"].forEach(ev =>
     drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", e => {
-    const f = e.dataTransfer.files[0];
-    if (f) uploadImage(f);
+    if (state.review || state.extracting) return;
+    queueScreenshots(e.dataTransfer.files);
   });
+
+  const extractBtn = document.getElementById("extractBtn");
+  if (extractBtn) extractBtn.onclick = extractQueuedScreenshots;
+  const clearBtn = document.getElementById("clearQueueBtn");
+  if (clearBtn) clearBtn.onclick = clearQueuedScreenshots;
 }
 
 // Paste a screenshot straight from the clipboard (Win+Shift+S then Ctrl+V).
 document.addEventListener("paste", e => {
-  if (state.review) return;
-  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
-  if (item) uploadImage(item.getAsFile());
+  if (state.review || state.extracting) return;
+  const items = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/"));
+  const files = items.map(i => i.getAsFile()).filter(Boolean);
+  if (files.length) queueScreenshots(files);
 });
 
-async function uploadImage(file){
-  const el = document.getElementById("portfolioBody");
-  el.innerHTML = `<div class="card"><p>Reading the screenshot…</p></div>`;
-  const body = new FormData();
-  body.append("file", file);
-  try {
-    const res = await fetch(`${API}/api/portfolio/extract`, {method: "POST", body});
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.detail || `HTTP ${res.status}`);
-    if (!json.holdings.length) throw new Error("No holdings found in that image — try a clearer or less cropped screenshot.");
-    state.review = json;
-  } catch (e) {
-    el.innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+function mergeHoldings(existing, incoming){
+  const merged = [...existing];
+  const seen = new Set(merged.map(h => `${(h.kind || "stock").toLowerCase()}::${(h.name || "").trim().toLowerCase()}::${(h.ticker || "").trim().toLowerCase()}`));
+  incoming.forEach(h => {
+    const key = `${(h.kind || "stock").toLowerCase()}::${(h.name || "").trim().toLowerCase()}::${(h.ticker || "").trim().toLowerCase()}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push({
+      kind: h.kind || "stock",
+      name: h.name || "",
+      ticker: h.ticker ?? null,
+      units: h.units ?? null,
+      invested: h.invested ?? null,
+      current_value: h.current_value ?? null,
+      avg_cost: h.avg_cost ?? null,
+      pnl_pct: h.pnl_pct ?? null,
+    });
+  });
+  return merged;
+}
+
+async function extractQueuedScreenshots(){
+  if (!state.screenshotQueue.length || state.extracting) return;
+  state.extracting = true;
+  drawPortfolio();
+
+  const mergedHoldings = [];
+  const notes = [];
+  for (const file of state.screenshotQueue) {
+    const body = new FormData();
+    body.append("file", file);
+    try {
+      const res = await fetch(`${API}/api/portfolio/extract`, {method: "POST", body});
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.detail || `HTTP ${res.status}`);
+      if (!Array.isArray(json.holdings) || !json.holdings.length) {
+        notes.push(`${file.name}: no holdings found in that image`);
+        continue;
+      }
+      const merged = mergeHoldings(mergedHoldings, json.holdings);
+      mergedHoldings.splice(0, mergedHoldings.length, ...merged);
+      if (json.unreadable_notes) notes.push(`${file.name}: ${json.unreadable_notes}`);
+    } catch (e) {
+      notes.push(`${file.name}: ${e.message}`);
+    }
+  }
+
+  state.extracting = false;
+  state.screenshotQueue = [];
+  if (!mergedHoldings.length) {
+    document.getElementById("portfolioBody").innerHTML = `<div class="notice err">Could not extract holdings from the queued screenshots. Try a clearer image or fewer crops.</div>`;
     setTimeout(drawPortfolio, 4000);
     return;
   }
+
+  state.review = {holdings: mergedHoldings, unreadable_notes: notes.filter(Boolean).join(" | ")};
   drawPortfolio();
 }
 
@@ -516,6 +600,7 @@ async function savePortfolio(){
   }
   state.portfolio = await res.json();
   state.review = null;
+  state.screenshotQueue = [];
   drawPortfolio(); drawPortfolioSections(); syncButtons();
 }
 
@@ -527,7 +612,7 @@ function editPortfolio(){
 async function clearPortfolio(){
   if (!confirm("Delete the stored portfolio, its reports and its embeddings?")) return;
   await fetch(`${API}/api/portfolio`, {method: "DELETE"});
-  state.portfolio = null; state.pdata = {}; state.pstatus = {};
+  state.portfolio = null; state.pdata = {}; state.pstatus = {}; state.screenshotQueue = [];
   drawPortfolio(); drawPortfolioSections(); syncButtons();
 }
 
